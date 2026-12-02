@@ -1,0 +1,57 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Plataforma de Dados Abertos API",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {"url": "http://localhost:3001"}
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "responses": {
+          "200": {"description": "Serviço saudável"},
+          "503": {"description": "Banco indisponível"}
+        }
+      }
+    },
+    "/api/v1/datasets": {
+      "get": {
+        "parameters": [
+          {
+            "name": "area",
+            "in": "query",
+            "schema": {
+              "enum": ["eleicoes", "educacao", "meio-ambiente"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {"description": "Lista de conjuntos"}
+        }
+      }
+    },
+    "/api/v1/datasets/{id}": {
+      "get": {
+        "parameters": [
+          {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}
+        ],
+        "responses": {
+          "200": {"description": "Conjunto encontrado"},
+          "404": {"description": "Conjunto não encontrado"}
+        }
+      }
+    },
+    "/api/v1/datasets/export.csv": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Catálogo em CSV",
+            "content": {"text/csv": {}}
+          }
+        }
+      }
+    }
+  }
+}
